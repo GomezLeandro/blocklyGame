@@ -9,7 +9,7 @@ Un entorno de aprendizaje de programación visual interactivo donde el objetivo 
 * **Motor de Ejecución Asíncrono**: Intérprete que transpila bloques a JavaScript y gestiona una cola de movimientos (`moveQueue`) para animaciones fluidas.
 * **UX Inteligente**: 
     * **Bloques Huérfanos**: Los bloques no conectados al nodo principal se oscurecen automáticamente para indicar inactividad.
-    * **Escalado Dinámico**: Configuración de `startScale: 1.3` para una visibilidad óptima en monitores de alta resolución.
+    
 
 ## 🛠️ Stack Tecnológico
 
