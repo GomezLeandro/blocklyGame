@@ -1,0 +1,163 @@
+/* Reset básico */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #0f172a;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden; /* Evita scrolls dobles */
+}
+
+p{
+  color: #f2f8f9;
+  font-size: 16px;
+}
+
+/* --- ESTRUCTURA PRINCIPAL --- */
+.game-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.game-title {
+  color: #f2f8f9;
+  margin: 0 0 20px 0;
+  font-size: 24px;
+}
+
+.main-layout {
+  flex: 1;
+  display: flex;
+  gap: 20px;
+  min-height: 0; /* Crucial para flexbox hijos */
+}
+
+/* --- CONTENEDOR BLOCKLY --- */
+.blockly-editor-container {
+  flex: 1;
+  background-color: white;
+  border-radius: 15px;
+  position: relative; 
+  border: 4px solid #ff9800;
+  overflow: hidden;
+}
+
+/* IMPORTANTE: El div donde se inyecta Blockly debe ser absoluto y ocupar todo */
+.blockly-div {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- ESTILOS PARA LA TOOLBOX (FORZADOS) --- */
+/* Esto asegura que la Toolbox no se oculte tras el panel lateral */
+.blocklyToolboxDiv {
+  background-color: #1e293b !important;
+  color: white !important;
+  border-right: 1px solid #334155;
+  z-index: 70;
+}
+
+.blocklyTreeLabel {
+  color: #f8fafc !important;
+  font-size: 14px !important;
+}
+
+/* Ajuste para los elementos que flotan (menús de bloques) */
+.blocklyWidgetDiv, .blocklyTooltipDiv {
+  z-index: 9999 !important;
+}
+
+/* --- PANEL DERECHO Y TABLERO --- */
+.side-panel {
+  width: 350px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.simulation-board {
+  height: 400px;
+  background-color: #9eacc1;
+  position: relative;
+  border-radius: 15px;
+  border: 2px solid #ffffff33;
+  overflow: hidden;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.actor, .goal {
+  position: absolute;
+  font-size: 40px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+}
+
+.actor {
+  transition: all 0.4s ease-in-out;
+  z-index: 10;
+}
+
+/* --- BOTÓN Y ESTADO --- */
+.run-button {
+  padding: 18px;
+  background-color: #ff9800;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  box-shadow: 0 4px 0px #b36b00;
+  transition: all 0.1s;
+}
+
+.run-button:hover {
+  background-color: #ffa726;
+}
+
+.run-button:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0px #b36b00;
+}
+
+.status-bar {
+  color: #94a3b8;
+  font-size: 14px;
+  text-align: center;
+  background-color: #1e293b;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+}
+
+.status-highlight {
+  color: #00bcd4;
+  font-weight: bold;
+}
+
+.mountain {
+  position: absolute;
+  font-size: 40px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  z-index: 5; 
+}
